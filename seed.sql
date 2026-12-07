@@ -1,0 +1,59 @@
+-- =====================================================================
+-- SEED DATA - Cultures Vintage Jersey Shop (CUIT216 Assignment 2)
+-- Student: Tafadzwa Madabu D (C25165052E)  |  Lecturer: Phiri
+-- Run AFTER schema.sql.  Passwords are bcrypt hashes (cost 10), never plain text.
+--   admin@culturesjersey.cut.ac.zw  /  Admin@2026!      (ADMIN)
+--   lphiri@cut.ac.zw                /  Customer@2026!   (CUSTOMER)
+--   customer@cut.ac.zw              /  Customer@2026!   (CUSTOMER)
+-- =====================================================================
+
+INSERT INTO users (id, name, email, password_hash, role, student_id, phone) VALUES
+('a0000000-0000-0000-0000-000000000001', 'Tafadzwa Madabu (Admin)', 'admin@culturesjersey.cut.ac.zw', '$2b$10$XZaYuyS/JyBTIgT8ZhqifeJiakaaEdMgzdGwtK/8vRYSEdrP4lSnK', 'ADMIN', 'C25165052E', '+263 77 000 0001'),
+('a0000000-0000-0000-0000-000000000002', 'Lecturer Phiri', 'lphiri@cut.ac.zw', '$2b$10$R3qp8.g0jKNHFs1iuZlihOTAnyd5F9xBvwo39c8uIZGXgb37Td4hy', 'CUSTOMER', 'FACULTY-ICT-001', '+263 77 123 4567'),
+('a0000000-0000-0000-0000-000000000003', 'Kudzai Shumba', 'customer@cut.ac.zw', '$2b$10$yExX0TGA8L/Vmt3GCC8rOOHFdjZkBxrdmq6x.kdWtkc6NNkeXvQ0K', 'CUSTOMER', 'C25188204B', '+263 71 987 6543');
+
+INSERT INTO categories (id, name, slug, description, highlight_era) VALUES
+('b0000000-0000-0000-0000-000000000001', 'Football', 'football', 'European domestic powerhouses, iconic World Cup squads, and continental cup legends.', '1988 - 1999'),
+('b0000000-0000-0000-0000-000000000002', 'Basketball', 'basketball', 'NBA Golden Era jerseys, Dream Team archive, and championship hardwood memories.', '1992 - 2001'),
+('b0000000-0000-0000-0000-000000000003', 'Baseball', 'baseball', 'MLB pinstripe dynasties, heavy wool flannels, and World Series commemorative editions.', '1989 - 1999'),
+('b0000000-0000-0000-0000-000000000004', 'American Football', 'american-football', 'NFL 90s starter jerseys, Super Bowl winning franchises, and legendary quarterback era.', '1991 - 1998'),
+('b0000000-0000-0000-0000-000000000005', 'Rugby', 'rugby', 'Classic heavy cotton collars, Five Nations triumphs, and 1995 World Cup heritage.', '1987 - 1999');
+
+INSERT INTO products (id, category_id, name, team, era, year_release, size, condition, price, original_price, stock, description, image_url, certificate_code, featured, is_grail, player_tribute) VALUES
+('c0000000-0000-0000-0000-000000000001', 'b0000000-0000-0000-0000-000000000001', '1998 Arsenal Double Winners Home Kit', 'Arsenal FC', '90s', 1998, 'L', 'Collector Grail', 185, 220, 3, 'Official 1997-1998 Arsenal Football Club home shirt by Nike with iconic JVC velvet sponsor. Worn during Arsene Wenger’s inaugural Double-winning campaign crowned by Tony Adams and Dennis Bergkamp.', '/images/jersey_arsenal_retro98_1791810981130.jpg', 'CVJ-CERT-1998-ARS-441', TRUE, TRUE, 'Dennis Bergkamp #10'),
+('c0000000-0000-0000-0000-000000000002', 'b0000000-0000-0000-0000-000000000001', '1994 Brazil USA World Cup Winners Kit', 'Brazil National Team', '90s', 1994, 'M', 'Mint with Tags', 210, 250, 2, 'Authentic 1994 World Cup tournament edition shirt with embossed CBF triple-crest watermark weave. Commemorating the Seleção lifting their fourth World Cup trophy under Carlos Alberto Parreira.', '/images/jersey_brazil_retro94_1791811004926.jpg', 'CVJ-CERT-1994-BRA-812', TRUE, TRUE, 'Romário #11'),
+('c0000000-0000-0000-0000-000000000003', 'b0000000-0000-0000-0000-000000000003', '1999 New York Yankees World Series Pinstripe', 'New York Yankees', '90s', 1999, 'XL', 'Excellent Vintage', 165, 190, 4, 'Authentic 1999 Russell Athletic stitched pinstripe home jersey with commemorative World Series Champions sleeve embroidery and navy tackle twill NY insignia. Worn during Derek Jeter and Mariano Rivera’s sweep.', '/images/jersey_yankees_retro99_1791811015692.jpg', 'CVJ-CERT-1999-NYY-305', TRUE, FALSE, 'Derek Jeter #2'),
+('c0000000-0000-0000-0000-000000000004', 'b0000000-0000-0000-0000-000000000002', '1996 Chicago Bulls Championship Away Red', 'Chicago Bulls', '90s', 1996, 'L', 'Collector Grail', 240, 280, 2, 'Champion authentic mesh away jersey from the historic 72-10 regular season and 1996 NBA Championship triumph. Heavy mesh weave with dual-color tackle twill lettering and golden NBA logo embroidery.', '/images/products/bulls-1996.svg', 'CVJ-CERT-1996-CHI-023', TRUE, TRUE, 'Michael Jordan #23'),
+('c0000000-0000-0000-0000-000000000005', 'b0000000-0000-0000-0000-000000000001', '1989 AC Milan Mediolanum European Cup Shirt', 'AC Milan', '80s', 1989, 'M', 'Mint with Tags', 195, 230, 1, 'Rare Kappa long-sleeve Rossoneri striped jersey featuring the Mediolanum sponsor. Worn by Arrigo Sacchi’s legendary squad featuring the Dutch trio Gullit, Van Basten, and Rijkaard in the 4-0 European Cup final in Barcelona.', '/images/products/acmilan-1989.svg', 'CVJ-CERT-1989-ACM-009', TRUE, TRUE, 'Marco van Basten #9'),
+('c0000000-0000-0000-0000-000000000006', 'b0000000-0000-0000-0000-000000000001', '1999 Manchester United Treble Champions Kit', 'Manchester United', '90s', 1999, 'XL', 'Excellent Vintage', 175, 205, 5, 'Historic Umbro European home shirt worn on that unforgettable night at Camp Nou to seal the historic Premier League, FA Cup, and UEFA Champions League Treble under Sir Alex Ferguson.', '/images/products/manutd-1999.svg', 'CVJ-CERT-1999-MNU-007', FALSE, FALSE, 'David Beckham #7'),
+('c0000000-0000-0000-0000-000000000007', 'b0000000-0000-0000-0000-000000000002', '2000 Los Angeles Lakers Purple & Gold', 'Los Angeles Lakers', '2000s', 2000, 'L', 'Excellent Vintage', 160, 190, 3, 'Nike authentic purple road jersey from the dawn of the three-peat dynasty under Phil Jackson. Heavy performance double-knit with drop-shadow purple and white numbering.', '/images/products/lakers-2000.svg', 'CVJ-CERT-2000-LAL-008', FALSE, FALSE, 'Kobe Bryant #8'),
+('c0000000-0000-0000-0000-000000000008', 'b0000000-0000-0000-0000-000000000004', '1994 San Francisco 49ers Super Bowl XXIX', 'San Francisco 49ers', '90s', 1994, 'XXL', 'Mint with Tags', 180, 210, 2, 'Wilson 75th NFL Anniversary throwback edition jersey in crisp scarlet and gold with commemorative embroidered NFL shield. Steve Young’s 6 touchdown pass masterclass season.', '/images/products/49ers-1994.svg', 'CVJ-CERT-1994-SF9-008', FALSE, FALSE, 'Steve Young #8'),
+('c0000000-0000-0000-0000-000000000009', 'b0000000-0000-0000-0000-000000000005', '1995 South Africa Springboks Rugby World Cup', 'South Africa Springboks', '90s', 1995, 'XL', 'Collector Grail', 230, 260, 1, 'Heavy gauge cotton green and gold jersey from the landmark 1995 Rugby World Cup. Stitched Protea and Springbok emblem on chest with reinforced white canvas collar, representing one of the greatest moments in modern sporting history.', '/images/products/springboks-1995.svg', 'CVJ-CERT-1995-RSA-006', TRUE, TRUE, 'Francois Pienaar #6'),
+('c0000000-0000-0000-0000-000000000010', 'b0000000-0000-0000-0000-000000000002', '1986 Boston Celtics St. Patrick Green Road', 'Boston Celtics', '80s', 1986, 'M', 'Good Authentic', 150, 175, 3, 'Sand-Knit era road green jersey from the dominant 1985-86 Boston squad, regarded by sports historians as one of the most complete teams in basketball history.', '/images/products/celtics-1986.svg', 'CVJ-CERT-1986-BOS-033', FALSE, FALSE, 'Larry Bird #33'),
+('c0000000-0000-0000-0000-000000000011', 'b0000000-0000-0000-0000-000000000001', '1996 Nigeria Olympic Dream Team Gold', 'Nigeria Super Eagles', '90s', 1996, 'L', 'Mint with Tags', 190, 225, 2, 'Iconic Nike geometric green and white kit worn when Nigeria stunned the world by defeating Brazil and Argentina to claim Olympic Football Gold at Atlanta 1996.', '/images/products/nigeria-1996.svg', 'CVJ-CERT-1996-NGA-004', FALSE, FALSE, 'Nwankwo Kanu #4'),
+('c0000000-0000-0000-0000-000000000012', 'b0000000-0000-0000-0000-000000000004', '1993 Dallas Cowboys Starter Pro Line', 'Dallas Cowboys', '90s', 1993, 'XL', 'Good Authentic', 145, 170, 4, 'Starter authentic mesh jersey featuring the royal blue star shoulders and Super Bowl XXVIII championship campaign pedigree.', '/images/products/cowboys-1993.svg', 'CVJ-CERT-1993-DAL-008', FALSE, FALSE, 'Troy Aikman #8');
+
+-- ---- Sample orders (history + one FAILED payment so the failure path is visible) ----
+INSERT INTO orders (id, order_number, customer_id, customer_name, customer_email, customer_phone, street_address, city, country, postal_code, shipping_method, coupon_code, subtotal, shipping_fee, discount, total, status, payment_status, payment_method, transaction_id, failure_reason, created_at) VALUES
+('d0000000-0000-0000-0000-000000000001', 'CVJ-2026-8819', 'a0000000-0000-0000-0000-000000000002', 'Lecturer Phiri', 'lphiri@cut.ac.zw', '+263 77 123 4567', 'Department of ICT and Electronics, Main Campus', 'Chinhoyi', 'Zimbabwe', 'ZW-CH200', 'standard', 'CUT2026', 185.00, 0.00, 15.00, 170.00, 'DELIVERED', 'PAID', 'EcoCash Mobile Money', 'TXN-ECO-9942081', NULL, NOW() - INTERVAL '30 days'),
+('d0000000-0000-0000-0000-000000000002', 'CVJ-2026-9020', 'a0000000-0000-0000-0000-000000000003', 'Kudzai Shumba', 'customer@cut.ac.zw', '+263 71 987 6543', '14 Hostel Road, CUT Campus', 'Chinhoyi', 'Zimbabwe', 'ZW-CH100', 'express', NULL, 210.00, 25.00, 0.00, 235.00, 'PROCESSING', 'PAID', 'Visa / Mastercard (Test Gateway)', 'TXN-CARD-5531207', NULL, NOW() - INTERVAL '3 days'),
+('d0000000-0000-0000-0000-000000000003', 'CVJ-2026-9144', 'a0000000-0000-0000-0000-000000000003', 'Kudzai Shumba', 'customer@cut.ac.zw', '+263 71 987 6543', '14 Hostel Road, CUT Campus', 'Chinhoyi', 'Zimbabwe', 'ZW-CH100', 'standard', NULL, 240.00, 0.00, 0.00, 240.00, 'PENDING', 'FAILED', 'Visa / Mastercard (Test Gateway)', NULL, 'Card Declined: Insufficient Funds (Code: E-402_DECLINED)', NOW() - INTERVAL '1 day');
+
+INSERT INTO order_items (order_id, product_id, product_name, team, image_url, size, unit_price, quantity, total_price) VALUES
+('d0000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', '1998 Arsenal Double Winners Home Kit', 'Arsenal FC', '/images/jersey_arsenal_retro98_1791810981130.jpg', 'L', 185.00, 1, 185.00),
+('d0000000-0000-0000-0000-000000000002', 'c0000000-0000-0000-0000-000000000002', '1994 Brazil USA World Cup Winners Kit', 'Brazil National Team', '/images/jersey_brazil_retro94_1791811004926.jpg', 'M', 210.00, 1, 210.00),
+('d0000000-0000-0000-0000-000000000003', 'c0000000-0000-0000-0000-000000000004', '1996 Chicago Bulls Championship Away Red', 'Chicago Bulls', '/images/products/bulls-1996.svg', 'L', 240.00, 1, 240.00);
+
+INSERT INTO payments (order_id, amount, status, method, transaction_id, card_last4, failure_reason) VALUES
+('d0000000-0000-0000-0000-000000000001', 170.00, 'SUCCESS',  'EcoCash Mobile Money', 'TXN-ECO-9942081', NULL, NULL),
+('d0000000-0000-0000-0000-000000000002', 235.00, 'SUCCESS',  'Visa / Mastercard (Test Gateway)', 'TXN-CARD-5531207', '4242', NULL),
+('d0000000-0000-0000-0000-000000000003', 240.00, 'DECLINED', 'Visa / Mastercard (Test Gateway)', NULL, '9999', 'Card Declined: Insufficient Funds (Code: E-402_DECLINED)');
+
+-- Sample saved cart for the second customer (shows the carts / cart_items tables in use)
+INSERT INTO carts (id, user_id) VALUES ('90000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000003');
+INSERT INTO cart_items (cart_id, product_id, quantity) VALUES ('90000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000006', 1);
+
+INSERT INTO audit_logs (action, performed_by, details) VALUES
+('DATABASE_SEED', 'Migration Runner', 'Database populated with categories, products, users, sample orders and payments.'),
+('ORDER_CREATED', 'Lecturer Phiri', 'Created order CVJ-2026-8819.'),
+('PAYMENT_FAILED', 'Kudzai Shumba', 'Order CVJ-2026-9144 payment declined (E-402).');
